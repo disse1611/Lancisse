@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="es">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18585373799"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18585373799');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sobre mí · Lancisse</title>
@@ -149,5 +157,14 @@ html{scroll-behavior:smooth}
   </footer>
 </div>
 
+<script>
+/* Conversión de Google Ads: cuenta cada clic en un botón que abre el formulario de evaluación */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="pagQhc2L5SFg4HFNQ"]');
+  if (a && typeof gtag === 'function') {
+    gtag('event', 'conversion', { 'send_to': 'AW-18585373799/vZdZCPDx7L4dEOeYmZ5F', 'value': 1.0, 'currency': 'USD' });
+  }
+});
+</script>
 </body>
 </html>
