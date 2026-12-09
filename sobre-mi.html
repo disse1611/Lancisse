@@ -157,14 +157,29 @@ html{scroll-behavior:smooth}
   </footer>
 </div>
 
+<!-- Conversión Google Ads: clic en WhatsApp -->
 <script>
-/* Conversión de Google Ads: cuenta cada clic en un botón que abre WhatsApp */
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('a[href*="wa.me/14243868195"]');
-  if (a && typeof gtag === 'function') {
-    gtag('event', 'conversion', { 'send_to': 'AW-18585373799/vZdZCPDx7L4dEOeYmZ5F', 'value': 1.0, 'currency': 'USD' });
-  }
-});
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]');
+    if (!link || typeof gtag !== 'function') return;
+
+    var url = link.href;
+    var newTab = link.target === '_blank';
+    var sent = false;
+    var go = function () {
+      if (!sent) { sent = true; if (!newTab) window.location = url; }
+    };
+
+    if (!newTab) e.preventDefault();
+
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18585373799/HxS7CMne7MgdEOeYmZ5F',
+      'transport_type': 'beacon',
+      'event_callback': go
+    });
+
+    setTimeout(go, 1000);
+  });
 </script>
 </body>
 </html>
